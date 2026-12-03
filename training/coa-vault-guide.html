@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COA Vault — Staff Guide — The Greenery Room</title><style>
+:root{--green:#14532d;--green2:#15803d;--ink:#1a202c;--mut:#4a5568;--line:#d7dee4;--soft:#f2f7f3}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+header{background:#08231a;color:#f7f4ed;padding:26px 20px}
+header .wrap,main{max-width:860px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:27px}
+header p{margin:0;color:#cfe3d4;font-size:15px}
+main{padding:24px 20px 48px}
+h2{color:var(--green);font-size:20px;margin:28px 0 8px;border-bottom:2px solid var(--soft);padding-bottom:4px}
+h3{font-size:16px;margin:18px 0 6px}
+p,li{font-size:15.5px}
+ol,ul{padding-left:22px}
+li{margin:4px 0}
+.callout{background:var(--soft);border-left:4px solid var(--green2);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:15px}
+.warn{background:#fdf3f3;border-left-color:#b91c1c}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid var(--line)}
+.b-green{background:#e7f6ec;color:#166534}.b-yellow{background:#fef9c3;color:#854d0e}.b-red{background:#fee2e2;color:#991b1b}.b-gray{background:#eef1f4;color:#374151}
+a{color:var(--green2)}
+.card{display:block;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--green2)}
+.card b{font-size:17px;color:var(--green)}
+.card span{display:block;color:var(--mut);font-size:14.5px;margin-top:2px}
+footer{color:var(--mut);font-size:13.5px;border-top:1px solid var(--line);margin-top:36px;padding-top:12px}
+@media print{header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head>
+<body><header><div class="wrap"><h1>COA Vault — Staff Guide</h1><p>The complete written reference</p></div></header>
+<main>
+<p>The COA Vault is The Greenery Room's shared library of Certificates of Analysis — the lab test results for the products we sell. It lives at <a href="https://coa-vault-internal.pages.dev/">coa-vault-internal.pages.dev</a> and is linked from the staff tools portal. This guide covers everything the team needs: finding a COA, filing new ones, publishing, and (for admins) managing users.</p>
+<h2>Getting in</h2>
+<p>Click <b>Sign in with Google</b> and use your Google account. Access is by allowlist: an admin adds your email address in the vault's <b>Manage Users</b> panel first — there is no invite email. Once you've been added, you just sign in. If the vault says you don't have access, ask a manager to check that your email was added exactly as you sign in with Google.</p>
+<h2>The app at a glance</h2>
+<table><tr><th>Section</th><th>What it's for</th></tr>
+<tr><td>1. Upload COA PDFs</td><td>Drop vendor / lab PDFs here to file new COAs</td></tr>
+<tr><td>2. Catalog details</td><td>The form where a COA's details are filled in and saved</td></tr>
+<tr><td>3. Find a COA</td><td>Search the catalog — the everyday lookup</td></tr>
+<tr><td>4. Inventory: stock status + Missing-COA check</td><td>Stock updates and finding products with no COA (manager tasks)</td></tr>
+<tr><td>5. Share / backup</td><td>Export / import the catalog</td></tr>
+<tr><td>Account · Manage Users</td><td>Your account, bulk tools, and (admins only) user management</td></tr></table>
+
+<h2>Finding a COA (inspectors / customers) — 30 seconds</h2>
+<ol><li>Open the COA Vault page.</li>
+<li>In <b>Find a COA</b>, type the product name, the batch/lot number from the package, or scan / type the barcode.</li>
+<li>Click <b>View</b> → <b>Open / Print PDF</b>.</li>
+<li>Check the product, batch, and expiration on the PDF match the product in hand before handing it over.</li></ol>
+<p>Filters help if there are many results: narrow by Store, Type, or Status.</p>
+<h3>Currently in stock</h3>
+<p>Tick the <b>Currently in stock</b> checkbox to show only COAs whose product is in stock at one or more stores right now. Matched COAs carry a green <span class="badge b-green">IN STOCK</span> badge with the locations and how they matched (barcode, batch, name, or blend component). Stock status comes from the most recent inventory snapshot a manager loaded — the date is shown next to the checkbox. A name or blend-component match means the COA covers that product line; only a barcode or batch match ties the COA to the exact tested lot, so still check the batch on the PDF against the package in hand.</p>
+
+<h2>Filing a new COA (when product is received)</h2>
+<ol><li>Save the vendor/lab COA PDF to the computer (email, download, scan).</li>
+<li>In <b>Upload COA PDFs</b>, drag the PDF in (you can drop several at once).</li>
+<li>Click <b>Use this file</b> for the COA you want to file first.</li>
+<li>The app auto-fills what it can read from the PDF. <b>Check every field</b> — especially Batch / Lot #, THC %, test date, and expiration date. Auto-reading can misread a lab's layout.</li>
+<li>Tick every <b>Store</b> that received this product, add the invoice or delivery date in Notes, and click <b>Save COA to Vault</b>.</li>
+<li>If you dropped several PDFs, repeat for the next <b>Use this file</b>.</li></ol>
+<div class="callout warn"><b>Duplicate warning?</b> Search the vault for that batch first. File it only once — update the existing entry (Edit) to add another store instead of creating a second copy.</div>
+<p><b>Bulk attach:</b> in the <b>Account</b> section, <b>Attach PDFs to entries missing files</b> matches each selected PDF to a catalog entry by exact file name — and when several entries were filed from one shared bundle PDF under the same file name, that one upload attaches to every one of those entries.</p>
+
+<h2>Publishing</h2>
+<p>Saving a COA makes it a <b>Draft</b>. Normally every COA is published one at a time, after someone has visually verified its details against the PDF — the <b>Publish</b> button on each Draft asks for that check. Viewers only ever see Published COAs.</p>
+<h3>“Publish all Drafts” (filers / admins)</h3>
+<p>The <b>Publish all Drafts</b> button in the <b>Account</b> section is the exception: it publishes <i>every</i> Draft in the vault in one go. Before anything happens it shows a single confirmation that counts how many of the Drafts are flagged R&amp;D / not-for-sale, how many have a FAIL safety panel, and how many have no PDF attached — read those numbers before you confirm. Every entry is stamped with your email as the verifier. Use it only when you deliberately intend to publish a whole batch at once, e.g. an initial bulk load of already-reviewed COAs. For day-to-day filing, stick to verifying and publishing each COA on its own.</p>
+
+<h2>Status badges</h2>
+<table><tr><th>Badge</th><th>Meaning</th></tr>
+<tr><td><span class="badge b-green">Valid</span></td><td>Expiration is more than 30 days out</td></tr>
+<tr><td><span class="badge b-yellow">Expires in Xd</span></td><td>30 days or less — plan to move / clear it</td></tr>
+<tr><td><span class="badge b-red">Expired</span></td><td>Do not rely on this COA for current stock; check with a manager</td></tr>
+<tr><td><span class="badge b-red">FAIL</span></td><td>One of pesticides / heavy metals / microbials failed. Do not file-and-forget these — tell a manager the same day.</td></tr></table>
+
+<h2>Tips</h2>
+<ul><li>File the COA the same day the product is received, while the batch on the invoice is still in front of you.</li>
+<li>The barcode field is worth filling in — it's the fastest lookup at the counter.</li>
+<li>The Missing-COA check (section 4) is a manager task: run it after a delivery against a fresh NMS2S inventory export.</li></ul>
+<h3>Updating stock status (filers / admins, section 4)</h3>
+<p>Load a fresh NMS2S Current Inventory CSV, click <b>Update stock status…</b>, and read the preview table — it lists every COA that will be marked in stock, the product it matched, and how. Only click <b>Apply stock status</b> if the preview looks right; applying also clears the in-stock mark from COAs whose products are no longer in stock. This powers the <b>Currently in stock</b> filter for everyone. Run it whenever a new inventory export is available.</p>
+
+<h2>Managing users (admins)</h2>
+<p>Sign in as an admin and use the <b>Manage Users</b> panel (it only appears for admins):</p>
+<ul><li><b>Add a user:</b> type the email of their Google account (exactly as they sign in with Google), choose a role, click <b>Add user</b>. Then send them the vault link — they click <b>Sign in with Google</b> and they're in. There is no invite email.</li>
+<li><b>Roles:</b> <i>viewer</i> — search &amp; print Published COAs only. <i>filer</i> — also upload COAs, verify, and publish. <i>admin</i> — everything, plus manage users and delete any entry.</li>
+<li><b>Change or revoke access:</b> change the role in the table, untick <b>Active</b> to suspend someone without deleting them, or <b>Remove</b> to delete their entry entirely. Changes apply the next time that person loads the vault (a refresh is enough).</li>
+<li>You cannot change your own role, deactivate, or remove yourself — that's deliberate, so an admin can't lock everyone out by accident.</li></ul>
+<footer>The Greenery Room — Ruidoso · Alto · Carrizozo &nbsp;|&nbsp; COA Vault: <a href="https://coa-vault-internal.pages.dev/">coa-vault-internal.pages.dev</a> &nbsp;|&nbsp; <a href="coa-vault.html">Training home</a></footer></main></body></html>
