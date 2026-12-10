@@ -28,6 +28,10 @@
     padding: 12px 28px; border-radius: 10px; cursor: pointer;
   }
   .print-btn:hover { filter: brightness(1.1); }
+  .print-btn.secondary {
+    background: transparent; color: var(--text); border: 1px solid var(--border);
+    font-size: 14px; font-weight: 600; padding: 11px 20px; margin-left: 10px;
+  }
   .hint { font-size: 13px; color: var(--muted); margin-top: 14px; line-height: 1.5; }
   /* The label itself: exactly 4in x 2in */
   .label {
@@ -53,7 +57,7 @@
 <body>
   <div class="wrap">
     <h1>Compliance Labels</h1>
-    <p class="sub">The standard warning label for the 4&quot; &times; 2&quot; compliance label stock. Set the instructions line, choose how many labels, and print.</p>
+    <p class="sub">The standard warning label for the 4&quot; &times; 2&quot; compliance label stock. Set the instructions line, choose how many labels, and download the PDF &mdash; then print it from Adobe Acrobat, which handles the label printer best.</p>
 
     <div class="panel">
       <h2>Label Options</h2>
@@ -65,8 +69,9 @@
         <span>Number of labels</span>
         <input type="number" id="copies" value="1" min="1" max="200">
       </label>
-      <button class="print-btn" id="printBtn" type="button">Print Labels</button>
-      <p class="hint">In the print dialog: set the paper size to <strong>4 x 2 in</strong> (your label stock), margins to <strong>None</strong>, and scale to <strong>100%</strong>. The warning text is fixed and must not be edited &mdash; it is the required compliance wording.</p>
+      <button class="print-btn" id="pdfBtn" type="button">Download PDF</button>
+      <button class="print-btn secondary" id="printBtn" type="button">Print from browser</button>
+      <p class="hint">Open the PDF in <strong>Adobe Acrobat</strong> and print from there: set the paper size to <strong>4 x 2 in</strong> (your label stock) and the scale to <strong>Actual size / 100%</strong>. Each label is its own page in the PDF. The warning text is fixed and must not be edited &mdash; it is the required compliance wording.</p>
     </div>
 
     <div class="panel">
@@ -79,6 +84,7 @@
 
   <div id="printArea"></div>
 
+<script src="jspdf.umd.min.js"></script>
 <script>
   const WARNING_1 = "This product is not approved by the FDA to treat, cure, or prevent any disease. FDA has not evaluated this product for safety, effectiveness, and quality. There may be long term adverse health effects from consumption of cannabis, including additional risks for women who are or may become pregnant or are breastfeeding";
   const WARNING_2_LINES = [
@@ -110,9 +116,55 @@
       printArea.appendChild(d);
     }
   }
+  function currentCopies() {
+    let copies = parseInt(copiesInput.value, 10);
+    if (isNaN(copies) || copies < 1) copies = 1;
+    if (copies > 200) copies = 200;
+    return copies;
+  }
+
+  /* Build the label PDF: one 4in x 2in page per label, same layout as the
+     on-screen label (9.5pt bold, 1.16 line height, 0.06in/0.14in padding,
+     text block vertically centered). Returns the jsPDF document. */
+  function buildPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'pt', format: [288, 144], orientation: 'landscape' });
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.5);
+    const textWidth = 288 - 2 * (0.14 * 72);   /* 267.84pt */
+    const lineHeight = 9.5 * 1.16;             /* 11.02pt */
+    const paraGap = 0.05 * 72;                 /* 3.6pt */
+    const instr = instructionsInput.value.trim() || "Combust & Inhale.";
+    const para1 = doc.splitTextToSize(WARNING_1, textWidth);
+    let para2 = [];
+    ["Instructions: " + instr].concat(WARNING_2_LINES).forEach(function (line) {
+      para2 = para2.concat(doc.splitTextToSize(line, textWidth));
+    });
+    const totalHeight = (para1.length + para2.length) * lineHeight + paraGap;
+    const copies = currentCopies();
+    for (let c = 0; c < copies; c++) {
+      if (c > 0) doc.addPage([288, 144], 'landscape');
+      let y = (144 - totalHeight) / 2 + 9.5;  /* baseline of the first line */
+      para1.forEach(function (line) { doc.text(line, 144, y, { align: 'center' }); y += lineHeight; });
+      y += paraGap;
+      para2.forEach(function (line) { doc.text(line, 144, y, { align: 'center' }); y += lineHeight; });
+    }
+    return doc;
+  }
+
+  function downloadPDF() {
+    if (!window.jspdf) {
+      alert('The PDF library could not load. Falling back to browser printing.');
+      render(); window.print();
+      return;
+    }
+    buildPDF().save('compliance-labels.pdf');
+  }
+
   instructionsInput.addEventListener('input', render);
   copiesInput.addEventListener('input', render);
   document.getElementById('printBtn').addEventListener('click', function () { render(); window.print(); });
+  document.getElementById('pdfBtn').addEventListener('click', downloadPDF);
   render();
 </script>
 </body>
