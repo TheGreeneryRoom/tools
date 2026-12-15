@@ -24,6 +24,31 @@
             justify-content: space-between;
         }
 
+        /* Optional compliance label: same 2.25in x 1.25in stock as the flower label */
+        .compliance-label {
+            width: 2.25in;
+            height: 1.25in;
+            background: white;
+            color: black;
+            font-family: Arial, sans-serif;
+            border: 1px solid #ccc;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 0.05in;
+            box-sizing: border-box;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 5pt;
+            line-height: 1.15;
+            margin-top: 8px;
+        }
+        .compliance-label p { margin: 0 0 2px 0; }
+        .compliance-label p:last-child { margin-bottom: 0; }
+        .compliance-off { display: none !important; }
+
         .label-text-xs { font-size: 5pt; line-height: 1.1; }
         .label-text-sm { font-size: 6pt; line-height: 1.1; font-weight: bold; }
         .label-text-md { font-size: 8pt; line-height: 1.1; font-weight: bold; }
@@ -88,6 +113,15 @@
                 page-break-after: always;
             }
 
+            #compliance-label {
+                border: none !important;
+                box-shadow: none !important;
+                width: 2.25in !important;
+                height: 1.25in !important;
+                margin-top: 0 !important;
+                page-break-after: auto;
+            }
+
             /* Set precise thermal printer dimensions */
             @page {
                 size: 2.25in 1.25in;
@@ -125,6 +159,12 @@
                 No Pesticides Detected. No Known Allergens.
                 <br><span id="lbl-compliance"></span>
             </div>
+        </div>
+
+        <!-- COMPLIANCE LABEL (optional 2nd label, same size; text matches compliance_labels.html) -->
+        <div id="compliance-label" class="compliance-label compliance-off">
+            <p>This product is not approved by the FDA to treat, cure, or prevent any disease. FDA has not evaluated this product for safety, effectiveness, and quality. There may be long term adverse health effects from consumption of cannabis, including additional risks for women who are or may become pregnant or are breastfeeding</p>
+            <p>Instructions: Combust &amp; Inhale.<br>For use only by adults 21 and older.<br>Keep out of reach of children.<br>Do not drive a motor vehicle or operate machinery while under the influence of cannabis. NM Poison Control 1-800-222-1222.</p>
         </div>
     </div>
 
@@ -181,6 +221,11 @@
             <input type="hidden" id="input-barcode" value="N/A">
             <input type="hidden" id="input-compliance" value="">
             <input type="hidden" id="input-expdate" value="">
+
+            <label class="flex items-start gap-2 mt-4 cursor-pointer">
+                <input type="checkbox" id="input-compliance-label" class="mt-[2px] h-4 w-4 accent-green-600">
+                <span class="text-sm text-gray-700"><span class="font-medium">Also print compliance label</span> &mdash; prints the standard warning label as a 2nd label, same 2.25&quot; x 1.25&quot; size, right after the flower label.</span>
+            </label>
 
             <button onclick="window.print()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded mt-4 transition-colors">
                 Print Label
@@ -321,6 +366,13 @@
         });
         els.thcIn.addEventListener('input', () => { updateLabels(); refreshWarnings(); });
         els.weightIn.addEventListener('input', updateLabels);
+
+        // Compliance label checkbox: show/hide the 2nd label (on screen and in print)
+        const complianceCheckbox = document.getElementById('input-compliance-label');
+        const complianceLabelEl = document.getElementById('compliance-label');
+        complianceCheckbox.addEventListener('change', () => {
+            complianceLabelEl.classList.toggle('compliance-off', !complianceCheckbox.checked);
+        });
 
         // --- CSV PARSING ---
         els.csvUpload.addEventListener('change', function(e) {
