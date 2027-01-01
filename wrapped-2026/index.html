@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Greenery Room Wrapped — 2026</title>
+<meta name="description" content="Three stores. One team. The Greenery Room's 2026, wrapped.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--lime:#C6F16D;--green:#1d3a24;--deep:#0b1710;--pink:#F2A7C3;--teal:#7ED3C6;--gold:#E9B44C;--ink:#f4f7ee}
+html,body{height:100%;background:var(--deep);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
+#deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:64px 22px 84px;overflow-y:auto;background:radial-gradient(120% 90% at 50% 0%,#24492e 0%,var(--deep) 70%)}
+.slide.active{display:flex}
+.slide .inner{max-width:680px;margin:0 auto;width:100%}
+.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,23,16,.25),rgba(11,23,16,.88) 78%)}
+.slide>*{position:relative;z-index:1}
+.kicker{letter-spacing:.28em;text-transform:uppercase;font-size:12px;font-weight:800;color:var(--lime);margin-bottom:14px}
+h1{font-size:clamp(44px,11vw,84px);line-height:.98;font-weight:900;letter-spacing:-.01em;text-transform:uppercase}
+h2{font-size:clamp(34px,8.5vw,58px);line-height:1.02;font-weight:900;text-transform:uppercase;margin-bottom:16px}
+.lede{font-size:clamp(16px,4.4vw,20px);line-height:1.5;color:#dfe9d4;max-width:34em}
+.big-num{font-size:clamp(56px,15vw,110px);font-weight:900;line-height:1;color:var(--lime);letter-spacing:-.02em}
+.delta{display:inline-block;background:var(--lime);color:#12240f;font-weight:900;border-radius:999px;padding:6px 14px;margin-top:14px;font-size:clamp(15px,4vw,19px)}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(198,241,109,.25);border-radius:18px;padding:18px}
+.stat .v{font-size:clamp(28px,7.5vw,42px);font-weight:900;color:#fff}
+.stat .l{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);font-weight:800;margin-top:4px}
+.stat .s{font-size:14px;color:#c9d8bc;margin-top:6px;line-height:1.4}
+.photo{width:100%;border-radius:20px;display:block;object-fit:cover}
+.cap{font-size:13.5px;color:#b9cba8;margin-top:8px;line-height:1.45}
+.bars{display:flex;align-items:flex-end;gap:5px;height:230px;margin-top:26px}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar{width:100%;max-width:34px;height:0;background:linear-gradient(180deg,#8fd14f,#3f7a34);border-radius:6px 6px 2px 2px;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.slide.active .bar{height:var(--h)}
+.bar.peak{background:linear-gradient(180deg,var(--lime),#7cb83e);box-shadow:0 0 22px rgba(198,241,109,.45)}
+.bar-val{font-size:10px;font-weight:800;color:#cfe6b4;margin-bottom:5px;writing-mode:vertical-rl;transform:rotate(180deg)}
+.bar-lab{font-size:11px;font-weight:700;color:#a9bf97;margin-top:7px}
+.chart-row{display:flex;align-items:center;gap:14px;padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.1)}
+.rank{font-size:30px;font-weight:900;color:var(--lime);width:36px;text-align:center}
+.chart-name{flex:1;font-weight:700;font-size:clamp(15px,4.2vw,18px);line-height:1.3}
+.chart-name small{display:block;font-weight:600;color:#a9bf97;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.chart-val{font-weight:900;color:#fff;font-size:clamp(15px,4.2vw,18px)}
+.store-tabs{display:flex;gap:8px;margin:6px 0 10px}
+.store-tabs button{flex:1;background:rgba(255,255,255,.07);color:var(--ink);border:1px solid rgba(198,241,109,.35);border-radius:999px;padding:10px 4px;font-weight:800;font-size:14px;cursor:pointer}
+.store-tabs button.on{background:var(--lime);color:#12240f}
+.tbm-row{display:flex;gap:12px;align-items:baseline;padding:8px 2px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14.5px}
+.tbm-row span:first-child{width:34px;font-weight:900;color:var(--lime);text-transform:uppercase;font-size:12px;letter-spacing:.1em}
+.tbm-row b{flex:1;font-weight:700}
+.cat-row{display:flex;align-items:center;gap:12px;padding:9px 0}
+.cat-name{width:38%;font-weight:700;font-size:14.5px;line-height:1.25}
+.cat-bar{flex:1;height:16px;background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden}
+.cat-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3f7a34,var(--lime));border-radius:8px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.slide.active .cat-bar i{width:var(--w)}
+.cat-val{width:44px;text-align:right;font-weight:900}
+.hol-row{display:flex;gap:12px;align-items:baseline;padding:11px 2px;border-bottom:1px solid rgba(255,255,255,.1)}
+.hol-row span{flex:1;font-weight:700}
+.hol-row b{color:var(--lime);font-size:17px}
+.hol-row small{display:block;color:#a9bf97;width:100%}
+.era{background:rgba(255,255,255,.06);border-left:5px solid var(--lime);border-radius:14px;padding:16px 18px;margin-top:14px}
+.era h3{font-size:19px;margin-bottom:6px}
+.era p{color:#d5e2c6;line-height:1.5;font-size:15px}
+.people-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.person{background:none;border:none;cursor:pointer;color:var(--ink);text-align:center;font:inherit}
+.person img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;border:2px solid rgba(198,241,109,.4)}
+.person span{display:block;margin-top:6px;font-weight:800;font-size:14px}
+#personCard{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(5,10,7,.82);padding:20px}
+#personCard.open{display:flex}
+.pc{background:#14261a;border:1px solid rgba(198,241,109,.4);border-radius:24px;max-width:440px;width:100%;overflow:hidden;max-height:92dvh;overflow-y:auto}
+.pc img{width:100%;max-height:46dvh;object-fit:cover;object-position:50% 22%}
+.pc .body{padding:20px 22px 24px}
+.pc h3{font-size:27px;font-weight:900}
+.pc .role{color:var(--lime);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12.5px;margin:5px 0 12px}
+.pc p{line-height:1.55;color:#dfe9d4}
+.pc .genre{margin-top:14px;display:inline-block;background:rgba(198,241,109,.14);border:1px solid rgba(198,241,109,.4);padding:6px 12px;border-radius:999px;font-weight:700;font-size:13.5px}
+.pc .close{margin-top:18px;width:100%;background:var(--lime);color:#12240f;border:none;border-radius:12px;padding:13px;font-weight:900;font-size:15px;cursor:pointer}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.gallery figure{margin:0}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
+.gallery figcaption{font-size:12px;color:#b9cba8;margin-top:5px;line-height:1.35}
+.pillar{display:flex;gap:14px;background:rgba(255,255,255,.06);border-radius:16px;padding:15px 16px;margin-top:12px;align-items:flex-start}
+.pillar .ic{font-size:27px;line-height:1}
+.pillar h3{font-size:17.5px;margin-bottom:4px}
+.pillar p{color:#d5e2c6;font-size:14.5px;line-height:1.5}
+.pillar .when{color:var(--lime);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+#progress{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;display:flex;gap:4px;z-index:30}
+#progress i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden;position:relative}
+#progress i b{position:absolute;inset:0;background:var(--lime);transform-origin:left;transform:scaleX(0)}
+#progress i.done b{transform:scaleX(1)}
+#nav{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 14px);left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 18px;z-index:30;pointer-events:none}
+#nav button{pointer-events:auto;background:rgba(20,38,26,.85);color:var(--ink);border:1px solid rgba(198,241,109,.45);border-radius:999px;padding:11px 20px;font-weight:900;font-size:14.5px;cursor:pointer;backdrop-filter:blur(6px)}
+#nav .count{font-size:12.5px;font-weight:800;letter-spacing:.15em;color:#cfe6b4;text-shadow:0 1px 6px #000}
+.tapzone{position:fixed;top:0;bottom:0;width:13%;z-index:20;cursor:pointer}
+#tapL{left:0}#tapR{right:0}
+.hint{margin-top:26px;font-size:14px;color:#cfe6b4;font-weight:700;letter-spacing:.06em}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.slide.active .reveal{opacity:1;transform:none}
+.slide.active .d1{transition-delay:.12s}.slide.active .d2{transition-delay:.26s}.slide.active .d3{transition-delay:.4s}.slide.active .d4{transition-delay:.54s}
+@media(min-width:760px){.slide{padding:72px 40px 92px}.people-grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="deck">
+
+<section class="slide">
+  <img class="bgimg" data-img="hero-midtown-night.jpg" alt="Midtown storefront at night, OPEN neon lit">
+  <div class="scrim"></div>
+  <div class="inner">
+    <div class="kicker reveal">✦ The Greenery Room ✦</div>
+    <h1 class="reveal d1">2026<br>Wrapped</h1>
+    <p class="lede reveal d2" style="margin-top:18px">Your year in green. Three stores, one team, and a year where the people behind the counter made it happen.</p>
+    <p class="hint reveal d3">Tap to start → &nbsp;·&nbsp; Midtown · Alto · Carrizozo</p>
+  </div>
+</section>
+
+<section class="slide"><div class="inner">
+  <div class="kicker reveal">01 · The Year At A Glance</div>
+  <h2 class="reveal d1">You didn't just grow.<br>You accelerated.</h2>
+  <div class="big-num reveal d2" data-count="1271390" data-pre="$">0</div>
+  <p class="lede reveal d3">net sales in 2026 — vs. $946,391 in 2025</p>
+  <span class="delta reveal d4">▲ +34.3% year over year</span>
+</div></section>
+
+<section class="slide"><div class="inner">
+  <div class="kicker reveal">01 · The Year At A Glance</div>
+  <h2 class="reveal d1">The receipts</h2>
+  <div class="stat-grid">
+    <div class="stat reveal d1"><div class="v" data-count="36032">0</div><div class="l">Tickets served</div><div class="s">▲ +23.0% — conversations, recommendations &amp; regulars remembered by name</div></div>
+    <div class="stat reveal d2"><div class="v" data-count="41.94" data-pre="$" data-dec="2">0</div><div class="l">Average ticket</div><div class="s">▲ +10.1% from $38.09 last year</div></div>
+    <div class="stat reveal d3"><div class="v">$1.51M</div><div class="l">Collected</div><div class="s">▲ +35.4% total through the register</div></div>
+    <div class="stat reveal d4"><div class="v">12 / 12</div><div class="l">Months beat 2025</div><div class="s">Every single month beat its 2025 counterpart — not one down month, all year</div></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="inner">
+  <div class="kicker reveal">Voted By Ruidoso</div>
+  <h2 class="reveal d1">Best Cannabis Store<br>in Ruidoso — 2025</h2>
+  <img class="photo reveal d2" data-img="best-of-ruidoso-plaque.jpg" alt="2025 Best of Ruidoso Winner plaque under the high neon" style="max-height:44dvh">
+  <p class="cap reveal d3">Not a sales number — a vote. Ruidoso picked The Greenery Room as its best cannabis store in 2025, and had voted them best before, in 2023.</p>
+</div></section>
+
+<section class="slide"><div class="inner">
+  <div class="kicker reveal">02 · Your Eras</div>
+  <h2 class="reveal d1">Your biggest months</h2>
+  <p class="lede reveal d2">Everyone expects July. July delivered — $135,824. But December topped it: $138,220, the biggest month of the year, to close 2026 out.</p>
+  <div class="bars reveal d3"><div class="bar-wrap"><div class="bar-val">$90,579</div><div class="bar" style="--h:66%"></div><div class="bar-lab">Jan</div></div><div class="bar-wrap"><div class="bar-val">$81,280</div><div class="bar" style="--h:59%"></div><div class="bar-lab">Feb</div></div><div class="bar-wrap"><div class="bar-val">$99,160</div><div class="bar" style="--h:72%"></div><div class="bar-lab">Mar</div></div><div class="bar-wrap"><div class="bar-val">$78,140</div><div class="bar" style="--h:57%"></div><div class="bar-lab">Apr</div></div><div class="bar-wrap"><div class="bar-val">$93,410</div><div class="bar" style="--h:68%"></div><div class="bar-lab">May</div></div><div class="bar-wrap"><div class="bar-val">$106,007</div><div class="bar" style="--h:77%"></div><div class="bar-lab">Jun</div></div><div class="bar-wrap"><div class="bar-val">$135,824</div><div class="bar" style="--h:98%"></div><div class="bar-lab">Jul</div></div><div class="bar-wrap"><div class="bar-val">$122,875</div><div class="bar" style="--h:89%"></div><div class="bar-lab">Aug</div></div><div class="bar-wrap"><div class="bar-val">$106,801</div><div class="bar" style="--h:77%"></div><div class="bar-lab">Sep</div></div><div class="bar-wrap"><div class="bar-val">$108,289</div><div class="bar" style="--h:78%"></div><div class="bar-lab">Oct</div></div><div class="bar-wrap"><div class="bar-val">$110,805</div><div class="bar" style="--h:80%"></div><div class="bar-lab">Nov</div></div><div class="bar-wrap"><div class="bar-val">$138,220</div><div class="bar peak" style="--h:100%"></div><div class="bar-lab">Dec</div></div></div>
+  <p class="cap">Net sales by month, 2026. Every month beat its 2025 counterpart.</p>
+</div></section>
+
+<section class="slide"><div class="inner">
+  <div class="kicker reveal">02 · Your Eras · What Sold When</div>
+  <h2 class="reveal d1">Every season had<br>a different sound.</h2>
+  <div class="era reveal d2"><h3>🌱 Spring · The Warm-Up Era</h3><p>Every early month cleared last year. The catalog got deeper, regulars got locked in, and the team was already learning new systems while the doors stayed open. The foundation for summer was laid here.</p></div>
+  <div class="era reveal d3"><h3>☀️ Summer · The Tourist Season Era</h3><p>July $135,824 and August $122,875 — peak tourists, peak Lincoln County. Long days, late nights at Midtown, and all three stores firing at once.</p></div>
+  <div class="era reveal d4"><h3>🍂 Fall · The Merch &amp; Lounge Era</h3><p>Apparel launched Sept 5 and became a real category. Bingo launched in the Lounge. Then December topped everything — $138,220, the biggest month of the year. Fall didn't slow you down; it diversified you, and winter finished the job.</p></div>
+</div></section>
+
+<section class="slide"><div class="inner">
+  <div class="kicker reveal">03 · Top Charts</div>
+  <h2 class="reveal d1">Your top 5<br>of 2026</h2>
+  <div class="reveal d2"><div class="chart-row"><span class="rank">1</span><span class="chart-name">GH Goodnight Grape 100MG<small>Edibles</small></span><span class="chart-val">$11,182</span></div><div class="chart-row"><span class="rank">2</span><span class="chart-name">Drool Recovery Stick 1000MG 1:1:1<small>Topicals</small></span><span class="chart-val">$6,197</span></div><div class="chart-row"><span class="rank">3</span><span class="chart-name">MTE Salve · Wonder Bear 1:1<small>Topicals</small></span><span class="chart-val">$5,960</span></div><div class="chart-row"><span class="rank">4</span><span class="chart-name">Virtuous · Virtuous Girl XVI<small>Flower / Flower Lot</small></span><span class="chart-val">$5,543</span></div><div class="chart-row"><span class="rank">5</span><span class="chart-name">Wyld Gummies · Boysenberry - 1:1:1 - Deep Sleep<small>Edibles</small></span><span class="chart-val">$5,499</span></div></div>
+  <p class="cap reveal d3">By net sales, all three stores combined. The year's theme: sleep. Goodnight Grape was #1 at every single store — 717 sold.</p>
+</div></section>
+
+<section class="slide"><div class="inner">
+  <div class="kicker reveal">03 · Top Charts</div>
+  <h2 class="reveal d1">Every store has<br>its own chart</h2>
+  <div class="store-tabs reveal d2">
+    <button data-store="midtown" class="on">Midtown</button>
+    <button data-store="alto">Alto</button>
+    <button data-store="carrizozo">Carrizozo</button>
+  </div>
+  <div id="storeChart" class="reveal d3"></div>
+  <p class="cap">Top 5 by net sales at each store, 2026.</p>
+</div></section>
+
+<section class="slide"><div class="inner">
+  <div class="kicker reveal">03 · Top Charts</div>
+  <h2 class="reveal d1">A #1 for<br>every month</h2>
+  <div class="reveal d2"><div class="tbm-row"><span>Jan</span><b>TGR · Blue Zushi</b><span>$1,550</span></div><div class="tbm-row"><span>Feb</span><b>Whitebox Productions · Noxberry OG</b><span>$896</span></div><div class="tbm-row"><span>Mar</span><b>GH Goodnight Grape 100MG</b><span>$1,545</span></div><div class="tbm-row"><span>Apr</span><b>Virtuous · GMO</b><span>$1,000</span></div><div class="tbm-row"><span>May</span><b>Candyland · Desert Diesel</b><span>$1,378</span></div><div class="tbm-row"><span>Jun</span><b>Baked Chicken Farm · Jokerz Candy #5</b><span>$1,610</span></div><div class="tbm-row"><span>Jul</span><b>GH Goodnight Grape 100MG</b><span>$1,734</span></div><div class="tbm-row"><span>Aug</span><b>Diablo Buds · Sour OG</b><span>$1,596</span></div><div class="tbm-row"><span>Sep</span><b>Truforia · Purple Punch (H)</b><span>$1,465</span></div><div class="tbm-row"><span>Oct</span><b>GH Goodnight Grape 100MG</b><span>$877</span></div><div class="tbm-row"><span>Nov</span><b>Higher Grade Farms · Wedding Cake</b><span>$1,603</span></div><div class="tbm-row"><span>Dec</span><b>LXS Ranch · Sugar Rancher</b><span>$2,221</span></div></div>
+  <p class="cap">Top product by net sales, chain-wide, each month of 2026.</p>
+</div></section>
+
+<section class="slide"><div class="inner">
+  <div class="kicker reveal">03 · Top Charts</div>
+  <h2 class="reveal d1">The biggest day<br>of the year</h2>
+  <div class="big-num reveal d2" style="font-size:clamp(44px,12vw,84px)">$9,232</div>
+  <p class="lede reveal d3">Saturday, December 26 — 217 tickets across the chain in a single day.</p>
+  <div class="stat-grid reveal d4">
+    <div class="stat"><div class="v">5–6 PM</div><div class="l">Busiest hour</div><div class="s">When the line forms, all year long</div></div>
+    <div class="stat"><div class="v">Saturday</div><div class="l">Busiest weekday</div><div class="s">The day the whole county shops</div></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="inner">
+  <div class="kicker reveal">03 · Top Charts</div>
+  <h2 class="reveal d1">Holiday spikes</h2>
+  <div class="reveal d2"><div class="hol-row"><span>🎆 July 4th week (Jul 1–7)</span><b>$33,188</b><small>915 tickets — summer in full swing</small></div><div class="hol-row"><span>🎃 Halloween (Sat Oct 31)</span><b>$3,139</b><small>Costume party in the Lounge that weekend</small></div><div class="hol-row"><span>🛍️ Black Friday (Nov 27)</span><b>$8,456</b><small>211 tickets — the day after the turkey</small></div><div class="hol-row"><span>💘 Valentine's Day (Sat Feb 14)</span><b>$7,601</b><small>211 tickets — Midtown's busiest ticket day of the year</small></div><div class="hol-row"><span>🎄 Christmas Eve (5 PM close)</span><b>$4,957</b><small>Early close, still a rush</small></div><div class="hol-row"><span>🎉 New Year's Eve (Dec 31)</span><b>$8,834</b><small>199 tickets to close the year out</small></div><div class="hol-row"><span>🌿 4/20 (Mon Apr 20)</span><b>$3,691</b><small>A quiet Monday, honestly — the regulars celebrate year-round</small></div></div>
+  <p class="cap reveal d3">Net sales, chain-wide. Closed Christmas &amp; Thanksgiving — the team gets those days.</p>
+</div></section>
+
+<section class="slide"><div class="inner">
+  <div class="kicker reveal">03 · Top Charts</div>
+  <h2 class="reveal d1">What the year<br>was made of</h2>
+  <div class="reveal d2"><div class="cat-row"><span class="cat-name">Vape</span><span class="cat-bar"><i style="--w:100%"></i></span><span class="cat-val">24%</span></div><div class="cat-row"><span class="cat-name">Flower / Flower Lot</span><span class="cat-bar"><i style="--w:88%"></i></span><span class="cat-val">21%</span></div><div class="cat-row"><span class="cat-name">Edibles</span><span class="cat-bar"><i style="--w:78%"></i></span><span class="cat-val">18%</span></div><div class="cat-row"><span class="cat-name">Pre-Rolls</span><span class="cat-bar"><i style="--w:44%"></i></span><span class="cat-val">10%</span></div><div class="cat-row"><span class="cat-name">Infused Prerolls</span><span class="cat-bar"><i style="--w:39%"></i></span><span class="cat-val">9%</span></div><div class="cat-row"><span class="cat-name">Concentrates</span><span class="cat-bar"><i style="--w:35%"></i></span><span class="cat-val">8%</span></div><div class="cat-row"><span class="cat-name">Topicals</span><span class="cat-bar"><i style="--w:10%"></i></span><span class="cat-val">2%</span></div></div>
+  <p class="cap reveal d3">Share of 2026 net sales by category. Vapes took the crown from flower this year — up 51%.</p>
+  <div class="gallery reveal d4">
+    <figure><img data-img="product-kief-joint.jpg" alt="A kief-coated joint, up close"><figcaption>A kief-coated joint, up close.</figcaption></figure>
+    <figure><img data-img="product-spoon-pipes.jpg" alt="Colorful glass spoon pipes"><figcaption>Glass for every pocket.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="slide"><div class="inner">
+  <div class="kicker reveal">🏆 Sleeper Hit Of The Year</div>
+  <h2 class="reveal d1">Apparel</h2>
+  <img class="photo reveal d2" data-img="apparel-wall.jpg" alt="The apparel wall — Skelly tees, hoodies, Trash Panda" style="max-height:40dvh">
+  <p class="lede reveal d3" style="margin-top:16px">184 items · $6,335 since launching September 5 — zero refunds, all at Midtown.</p>
+  <p class="cap reveal d4">TGR Hoodies and Skelly tees led the wall — Skelly sizes sold out, Trash Panda became a cult favorite. A brand-new category, built from zero in four months. Greenery Room is a brand people wear, not just a store they visit.</p>
+</div></section>
+
+<section class="slide">
+  <img class="bgimg" data-img="midtown-sunflowers.jpg" alt="Midtown storefront in summer, sunflowers out front">
+  <div class="scrim"></div>
+  <div class="inner">
+    <div class="kicker reveal">04 · Three Stores · The Flagship</div>
+    <h2 class="reveal d1">Midtown — Ruidoso</h2>
+    <div class="big-num reveal d2" style="font-size:clamp(46px,12.5vw,88px)">$878,172</div>
+    <p class="lede reveal d3">net sales · ▲ +47.3% — the growth engine. 2330 Sudderth Dr, open 9 AM – 11 PM daily, home of the Lounge and Bingo Thursdays. The late hours caught the summer nights nobody else did.</p>
+    <p class="cap reveal d4">Built by Ray, Christian, Del + the full Midtown crew.</p>
+  </div>
+</section>
+
+<section class="slide"><div class="inner">
+  <div class="kicker reveal">04 · Three Stores · The Climber</div>
+  <h2 class="reveal d1">Alto</h2>
+  <img class="photo reveal d2" data-img="alto-trailer-clean.jpg" alt="The Alto trailer — CANNABIS down the side" style="max-height:38dvh">
+  <div class="big-num reveal d3" style="font-size:clamp(42px,11.5vw,76px);margin-top:16px">$239,769</div>
+  <p class="lede reveal d4">net sales · ▲ +24.3%. A smaller store punching well above its weight at 876 Hwy 48 — its own loyal regulars, its own best-sellers. Built by Bethany &amp; Karina, the Alto Anchors, with Gabe keeping product moving.</p>
+</div></section>
+
+<section class="slide">
+  <img class="bgimg" data-img="carrizozo-storefront.jpg" alt="The Carrizozo storefront on US-380">
+  <div class="scrim"></div>
+  <div class="inner">
+    <div class="kicker reveal">04 · Three Stores · The Big-Ticket Store</div>
+    <h2 class="reveal d1">Carrizozo</h2>
+    <div class="big-num reveal d2" style="font-size:clamp(46px,12.5vw,88px)">$30.29</div>
+    <p class="lede reveal d3">average ticket · ▲ +12.5% — when people come to 6505 US-380, they buy more. $153,449 net on the year (-2.5%), and proof that quality of visit beats quantity.</p>
+    <p class="cap reveal d4">Built by Clint &amp; Will — the Carrizozo Crew, turning fewer visits into better ones.</p>
+  </div>
+</section>
+
+<section class="slide"><div class="inner">
+  <div class="kicker reveal">05 · The People Who Made The Numbers</div>
+  <h2 class="reveal d1">We're nothing<br>without our people.</h2>
+  <p class="lede reveal d2">No leaderboard that shames anyone. Every person here carried a piece of this year — tap a face for their piece.</p>
+  <div class="people-grid reveal d3"><button class="person" data-i="0"><img data-img="card-ray.jpg" alt="Ray Martinez"><span>Ray</span></button><button class="person" data-i="1"><img data-img="card-christian.jpg" alt="Christian Hernandez"><span>Christian</span></button><button class="person" data-i="2"><img data-img="card-del.jpg" alt="Del Seybold"><span>Del</span></button><button class="person" data-i="3"><img data-img="card-bethany.jpg" alt="Bethany Jowell"><span>Bethany</span></button><button class="person" data-i="4"><img data-img="card-karina.jpg" alt="Karina Herrera"><span>Karina</span></button><button class="person" data-i="5"><img data-img="card-clint.jpg" alt="Clint Silverthorn"><span>Clint</span></button><button class="person" data-i="6"><img data-img="card-will.jpg" alt="Will Taylor"><span>Will</span></button><button class="person" data-i="7"><img data-img="card-gabe.jpg" alt="Gabe Chavez"><span>Gabe</span></button><button class="person" data-i="8"><img data-img="card-camren.jpg" alt="Camren Reed"><span>Camren</span></button><button class="person" data-i="9"><img data-img="card-colin-witch-king.jpg" alt="Colin Hood"><span>Colin</span></button><button class="person" data-i="10"><img data-img="card-jason-taco.jpg" alt="Jason Hixon"><span>Jason</span></button></div>
+</div></section>
+
+<section class="slide"><div class="inner">
+  <div class="kicker reveal">05 · The People</div>
+  <h2 class="reveal d1">Halloween,<br>Greenery Room style</h2>
+  <img class="photo reveal d2" data-img="halloween-group.jpg" alt="The Halloween costume party group in the Lounge" style="max-height:42dvh">
+  <p class="lede reveal d3" style="margin-top:16px">Christian as Wayne — a solo Wayne; there was no Garth. Clint as Frankenstein. Will as the devil on guitar.</p>
+  <p class="cap reveal d4">The taco is Jason. Obviously. Colin, meanwhile, was the Witch-king — in a hammock, holding a small dog.</p>
+</div></section>
+
+<section class="slide"><div class="inner">
+  <div class="kicker reveal">06 · The Lounge Era</div>
+  <h2 class="reveal d1">You gave people<br>a reason to stay.</h2>
+  <p class="lede reveal d2">The Lounge stopped being a consumption space and became a calendar — Midtown's living room.</p>
+  <div class="pillar reveal d2"><div class="ic">🎱</div><div><div class="when">Thursdays · 8:15 PM</div><h3>Weed Bingo</h3><p>Hosted by Ray. First live night Oct 15 went off without a hitch — 12 players, digital cards on your phone, merch &amp; accessories for prizes, Friendsgiving edition in November. The night the Lounge found its heartbeat.</p></div></div>
+  <div class="pillar reveal d3"><div class="ic">🎬</div><div><div class="when">Fridays</div><h3>Movie Night</h3><p>The Lounge as a theater. Lights down, community in — a store visit turned into an evening out.</p></div></div>
+  <div class="pillar reveal d3"><div class="ic">🧠</div><div><div class="when">Play From Your Phones</div><h3>Trivia — Puff, Puff, Answer</h3><p>Questions argued about, phones out, game on the big screen and the lounge tablet. Competitive, silly, and very Greenery Room.</p></div></div>
+  <div class="pillar reveal d4"><div class="ic">🎨</div><div><div class="when">Aug 26 · $40, Everything Included</div><h3>Puff &amp; Paint</h3><p>Paint night, Greenery Room style — easels up in the booths, brushes out, the room turned studio for the evening.</p></div></div>
+</div></section>
+
+<section class="slide"><div class="inner">
+  <div class="kicker reveal">06 · The Lounge Era</div>
+  <h2 class="reveal d1">The room itself</h2>
+  <div class="gallery reveal d2">
+    <figure><img data-img="lounge-bingo-poster.jpg" alt="Weed Bingo poster"><figcaption>Weed Bingo, Thursdays with Ray.</figcaption></figure>
+    <figure><img data-img="lounge-movie-day.jpg" alt="Movie Day on the big projector screen"><figcaption>Movie Day on the big screen.</figcaption></figure>
+    <figure><img data-img="lounge-puff-paint-easels.jpg" alt="Paint night easels in the booths"><figcaption>Puff &amp; Paint easels up.</figcaption></figure>
+    <figure><img data-img="lounge-arcade-corner.jpg" alt="Arcade corner — Mortal Kombat II and TMNT"><figcaption>MKII + TMNT under the neon.</figcaption></figure>
+    <figure><img data-img="lounge-send-it-couches.jpg" alt="Send It neon, couches full"><figcaption>"Send It!" — couches full.</figcaption></figure>
+    <figure><img data-img="lounge-raw-joint.jpg" alt="The giant inflatable RAW joint"><figcaption>The giant inflatable RAW joint.</figcaption></figure>
+  </div>
+  <p class="cap reveal d3">Plus vendor takeover days — Raw Genetics, Baked Chicken Farm, and Dime all took over the Lounge this year.</p>
+</div></section>
+
+<section class="slide"><div class="inner">
+  <div class="kicker reveal">07 · Rolling With The Punches</div>
+  <h2 class="reveal d1">The technology year<br>nobody asked for.</h2>
+  <p class="lede reveal d2">We started the year on BioTrack alone. Then the state changed the game: <b>BioTrack + NMS2S</b>. Two systems. Every package, every transfer, every manifest — learned while the doors were open and customers were at the counter.</p>
+  <div class="era reveal d3"><h3>The Transition</h3><p>New package IDs. Names that didn't match. Splits built in one system and sold in the other. Things that didn't sync. Nobody quit. Nobody said "that's not my job."</p></div>
+  <div class="era reveal d4"><h3>Now</h3><p>The whole team learned a second language on the fly, helped each other through it, and kept selling — with a COA Vault, compliant label generator, deli cards, and a self-updating Midtown TV menu built along the way. Now? It's just what we do.</p></div>
+  <div class="gallery reveal d4">
+    <figure><img data-img="dime-receiving-checkin.jpg" alt="Checking in a Dime delivery"><figcaption>Receiving day — checking in a Dime delivery.</figcaption></figure>
+    <figure><img data-img="card-camren-working.jpg" alt="Camren working the paperwork at a Lounge booth"><figcaption>Camren, mid-paperwork — the compliance half of every delivery.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="slide">
+  <img class="bgimg" data-img="team-camo.jpg" alt="The whole team in matching camo Greenery Room hoodies">
+  <div class="scrim"></div>
+  <div class="inner">
+    <div class="kicker reveal">08 · The Finale</div>
+    <h2 class="reveal d1">The stores are the stage.<br>The people are the show.</h2>
+    <p class="lede reveal d2">$1,271,390 in net sales proves what you built. 36,032 tickets proves who built it — one conversation, one recommendation, one regular remembered by name at a time.</p>
+    <p class="lede reveal d3" style="margin-top:14px"><b>We're nothing without our people.</b></p>
+  </div>
+</section>
+
+<section class="slide"><div class="inner">
+  <div class="kicker reveal">08 · The Finale</div>
+  <h2 class="reveal d1">And yes —<br>turkeys.</h2>
+  <img class="photo reveal d2" data-img="turkeys.jpg" alt="A pile of Butterball turkeys for the employees" style="max-height:42dvh">
+  <p class="lede reveal d3" style="margin-top:16px">Thanksgiving, Greenery Room style — every single employee went home with a turkey.</p>
+  <p class="lede reveal d4" style="margin-top:14px">Your 2027 aura: <b>bigger rooms. Same people. No punches you can't roll with.</b></p>
+  <p class="cap reveal d4" style="margin-top:22px">The Greenery Room Wrapped · 2026 — figures from BioTrack, full year Jan 1 – Dec 31, 2026 vs. 2025. Made to celebrate the stores — and the people who make them.</p>
+</div></section>
+
+</div>
+<div class="tapzone" id="tapL" aria-label="Previous"></div>
+<div class="tapzone" id="tapR" aria-label="Next"></div>
+<div id="nav">
+  <button id="prevBtn">← Back</button>
+  <span class="count" id="count"></span>
+  <button id="nextBtn">Next →</button>
+</div>
+<div id="personCard" role="dialog" aria-modal="true">
+  <div class="pc">
+    <img id="pcImg" alt="">
+    <div class="body">
+      <h3 id="pcName"></h3>
+      <div class="role" id="pcRole"></div>
+      <p id="pcDesc"></p>
+      <span class="genre" id="pcGenre"></span>
+      <button class="close" id="pcClose">Back to the team</button>
+    </div>
+  </div>
+</div>
+<script src="img-1.js"></script>
+<script src="img-2.js"></script>
+<script src="img-3.js"></script>
+<script src="img-4.js"></script>
+<script src="img-5.js"></script>
+
+<script>
+document.querySelectorAll('[data-img]').forEach(function(el){el.src=window.IMG[el.getAttribute('data-img')];});
+var PEOPLE=[{"name": "Ray Martinez", "img": "card-ray.jpg", "role": "The Bingo Host \u00b7 Midtown", "desc": "Thursday nights belong to Ray. Host of Weed Bingo at 8:15 PM, the face of the Lounge, and the reason Midtown after dark feels like an event \u2014 not just a store that's open late.", "genre": "Top genre: Lounge Energy"}, {"name": "Christian Hernandez", "img": "card-christian.jpg", "role": "The Sync Savior \u00b7 Midtown", "desc": "Registers, BioTrack syncs, Midtown fixes \u2014 when the tech wobbled during the hardest transition year in the business, Christian was the one the floor counted on to keep selling. Also: a solo Wayne. There was no Garth.", "genre": "Top genre: Keeping Us Running"}, {"name": "Del Seybold", "img": "card-del.jpg", "role": "The Opener \u00b7 Midtown", "desc": "Opening shift logs, day after day. The first hello, the first count, the store set right before anyone else walks in. Consistency is a superpower \u2014 Del has it.", "genre": "Top genre: First In, Every Day"}, {"name": "Bethany Jowell", "img": "card-bethany.jpg", "role": "Alto Anchor \u00b7 Alto", "desc": "One half of the team that kept a smaller store punching up all year \u2014 +24.3% doesn't happen by accident. Bethany held Alto's standard, its regulars, and its shelves.", "genre": "Top genre: Small Store, Big Standard"}, {"name": "Karina Herrera", "img": "card-karina.jpg", "role": "Alto Anchor \u00b7 Alto", "desc": "The other half of Alto's anchor team. Steady across every login, every shift pattern, every transfer \u2014 the kind of reliability customers feel even if they can't name it.", "genre": "Top genre: Steady Through Everything"}, {"name": "Clint Silverthorn", "img": "card-clint.jpg", "role": "Carrizozo Crew \u00b7 Carrizozo", "desc": "Clint's requests, splits, and floor work helped Carrizozo turn visits into bigger, better baskets \u2014 a big part of why the average ticket climbed +12.5% to $30.29. Also: Frankenstein.", "genre": "Top genre: Bigger Baskets"}, {"name": "Will Taylor", "img": "card-will.jpg", "role": "Carrizozo Crew \u00b7 Carrizozo", "desc": "Will on the register in Zozo is the +12.5% ticket story in human form \u2014 unhurried, knowledgeable, and making sure nobody leaves with almost what they wanted. Devil horns optional; birthday cake earned.", "genre": "Top genre: The Recommendation"}, {"name": "Gabe Chavez", "img": "card-gabe.jpg", "role": "The Mover \u00b7 All Stores", "desc": "Transfers, Alto and Carrizozo splits, getting product where it needs to go. Gabe is the connective tissue between three stores \u2014 if it arrived on time, Gabe probably touched it. On it, boss.", "genre": "Top genre: Logistics, Solved"}, {"name": "Camren Reed", "img": "card-camren.jpg", "role": "The Compliance Guardian \u00b7 All Stores", "desc": "COAs, labels, and keeping us legal while two state systems demanded perfection. Camren's work is invisible when it's done right \u2014 and it was done right all year.", "genre": "Top genre: Tested, Labeled, Legal"}, {"name": "Colin Hood", "img": "card-colin-witch-king.jpg", "role": "The Invoice Whisperer \u00b7 Behind the Scenes", "desc": "Vendor payments, checks, and COAs forwarded before anyone had to ask. Colin keeps the paper trail that keeps the shelves full \u2014 the quiet engine of the whole operation. Witch-king on weekends.", "genre": "Top genre: Paid, Filed, Found"}, {"name": "Jason Hixon", "img": "card-jason-taco.jpg", "role": "Chief of Operations \u00b7 All Three Stores", "desc": "Built the systems, ran the splits, kept the fleet connected, and held Midtown, Alto, and Carrizozo together through a two-system transition \u2014 while somehow also building bingo, menus, and a merch line. The taco is Jason. Obviously.", "genre": "Top genre: Everything, Apparently"}];
+var STORE_TOP5={"midtown": [{"name": "GH Goodnight Grape 100MG", "category": "Edibles", "val": "$6,183"}, {"name": "Virtuous \u00b7 Virtuous Girl XVI", "category": "Flower / Flower Lot", "val": "$5,543"}, {"name": "Drool Recovery Stick 1000MG 1:1:1", "category": "Topicals", "val": "$5,365"}, {"name": "MTE Salve \u00b7 Wonder Bear 1:1", "category": "Topicals", "val": "$5,181"}, {"name": "Drool Downtime Stick 1000MG 2:1", "category": "Topicals", "val": "$4,671"}], "alto": [{"name": "GH Goodnight Grape 100MG", "category": "Edibles", "val": "$2,813"}, {"name": "Wyld Gummies \u00b7 Elderberry - 2:1 - Sleep - 100mg", "category": "Edibles", "val": "$1,668"}, {"name": "Wyld Gummies \u00b7 Boysenberry - 1:1:1 - Deep Sleep", "category": "Edibles", "val": "$1,469"}, {"name": "Growers Circle \u00b7 Oreo Blizzard", "category": "Flower / Flower Lot", "val": "$1,172"}, {"name": "Growers Circle \u00b7 Panther Runtz", "category": "Flower / Flower Lot", "val": "$1,126"}], "carrizozo": [{"name": "GH Goodnight Grape 100MG", "category": "Edibles", "val": "$2,186"}, {"name": "Terpland Farms \u00b7 Hood Ornament #4", "category": "Flower / Flower Lot", "val": "$1,778"}, {"name": "Truforia \u00b7 Purple Punch (H)", "category": "Flower / Flower Lot", "val": "$1,215"}, {"name": "TGR \u00b7 Grease Monkey", "category": "Flower / Flower Lot", "val": "$1,055"}, {"name": "Terpland Farms \u00b7 Dosidos", "category": "Flower / Flower Lot", "val": "$899"}]};
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var cur=0;
+var prog=document.getElementById('progress');
+slides.forEach(function(){var i=document.createElement('i');i.innerHTML='<b></b>';prog.appendChild(i);});
+var segs=[].slice.call(prog.children);
+function fmt(n){return n.toLocaleString('en-US');}
+function countUp(el){
+  var target=parseFloat(el.getAttribute('data-count')),pre=el.getAttribute('data-pre')||'',suf=el.getAttribute('data-suf')||'';
+  var dec=parseInt(el.getAttribute('data-dec')||'0'),t0=null;
+  function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1);var e=1-Math.pow(1-p,3);
+    var v=target*e;el.textContent=pre+(dec?v.toFixed(dec):fmt(Math.round(v)))+suf;
+    if(p<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+function show(n){
+  cur=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach(function(s,i){s.classList.toggle('active',i===cur);if(i===cur)s.scrollTop=0;});
+  segs.forEach(function(s,i){s.classList.toggle('done',i<=cur);});
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('prevBtn').style.visibility=cur===0?'hidden':'visible';
+  document.getElementById('nextBtn').textContent=cur===slides.length-1?'↺ Replay':'Next →';
+  slides[cur].querySelectorAll('[data-count]').forEach(countUp);
+  try{history.replaceState(null,'','#'+(cur+1));}catch(e){}
+}
+function next(){show(cur===slides.length-1?0:cur+1);}
+function prev(){show(cur-1);}
+document.getElementById('nextBtn').onclick=next;
+document.getElementById('prevBtn').onclick=prev;
+document.getElementById('tapR').onclick=next;
+document.getElementById('tapL').onclick=prev;
+document.addEventListener('keydown',function(e){
+  if(document.getElementById('personCard').classList.contains('open')){if(e.key==='Escape')closeCard();return;}
+  if(e.key==='ArrowRight'||e.key===' ')next();
+  if(e.key==='ArrowLeft')prev();
+});
+var tx=null,ty=null;
+document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+document.addEventListener('touchend',function(e){
+  if(tx===null)return;
+  var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6){dx<0?next():prev();}
+  tx=null;
+},{passive:true});
+/* store top-5 tabs */
+var chartBox=document.getElementById('storeChart');
+function renderStore(key){
+  chartBox.innerHTML=STORE_TOP5[key].map(function(it,i){
+    return '<div class="chart-row"><span class="rank">'+(i+1)+'</span><span class="chart-name">'+it.name+'<small>'+it.category+'</small></span><span class="chart-val">'+it.val+'</span></div>';
+  }).join('');
+  document.querySelectorAll('.store-tabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-store')===key);});
+}
+document.querySelectorAll('.store-tabs button').forEach(function(b){
+  b.onclick=function(e){e.stopPropagation();renderStore(b.getAttribute('data-store'));};
+});
+renderStore('midtown');
+/* people cards */
+var card=document.getElementById('personCard');
+function openCard(i){var p=PEOPLE[i];
+  document.getElementById('pcImg').src=window.IMG[p.img];
+  document.getElementById('pcImg').alt=p.name;
+  document.getElementById('pcName').textContent=p.name;
+  document.getElementById('pcRole').textContent=p.role;
+  document.getElementById('pcDesc').textContent=p.desc;
+  document.getElementById('pcGenre').textContent=p.genre;
+  card.classList.add('open');
+}
+function closeCard(){card.classList.remove('open');}
+document.querySelectorAll('.person').forEach(function(b){
+  b.onclick=function(e){e.stopPropagation();openCard(parseInt(b.getAttribute('data-i')));};
+});
+document.getElementById('pcClose').onclick=closeCard;
+card.addEventListener('click',function(e){if(e.target===card)closeCard();});
+var start=parseInt((location.hash||'').slice(1))-1;
+show(isNaN(start)?0:start);
+</script>
+</body>
+</html>
